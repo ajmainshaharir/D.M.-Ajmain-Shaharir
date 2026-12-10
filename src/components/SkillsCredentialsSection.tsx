@@ -1,0 +1,244 @@
+import { useState } from 'react';
+import { Award, GraduationCap, Languages, Mail, Phone, Users } from 'lucide-react';
+import {
+  EDUCATION,
+  LANGUAGES,
+  REFERENCES,
+  SKILL_CLUSTERS,
+  TRAINING,
+  type SkillDomain,
+} from '../data/portfolioData';
+import { filterSkillClusters } from '../utils/portfolioFilters';
+
+const SKILL_TABS: { id: SkillDomain; label: string }[] = [
+  { id: 'all', label: 'All Domains' },
+  { id: 'operations', label: 'Operations' },
+  { id: 'monitoring', label: 'Monitoring' },
+  { id: 'leadership', label: 'Leadership' },
+];
+
+const CLUSTER_TOP_BORDER = {
+  blue: 'from-blue-600 to-cyan-400',
+  emerald: 'from-emerald-600 to-teal-400',
+  amber: 'from-amber-500 to-orange-400',
+} as const;
+
+const CLUSTER_LABEL_TEXT = {
+  blue: 'text-blue-700',
+  emerald: 'text-emerald-700',
+  amber: 'text-amber-700',
+} as const;
+
+export function SkillsCredentialsSection() {
+  const [selectedDomain, setSelectedDomain] = useState<SkillDomain>('all');
+
+  const visibleClusters = filterSkillClusters(SKILL_CLUSTERS, selectedDomain);
+
+  return (
+    <section id="skills" className="py-14 sm:py-16">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        {/* Section Header */}
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <p className="font-mono text-xs font-semibold tracking-wider text-emerald-700 tabular-nums">
+              02 · Skills, Education & Training
+            </p>
+            <h2
+              className="mt-2 max-w-2xl text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl"
+              style={{ textWrap: 'balance' }}
+            >
+              Core Capabilities Across Operations,{' '}
+              <span className="bg-gradient-to-r from-blue-600 to-amber-600 bg-clip-text text-transparent">
+                Monitoring & Governance.
+              </span>
+            </h2>
+          </div>
+
+          <div
+            role="tablist"
+            aria-label="Filter core skills"
+            className="inline-flex flex-wrap items-center gap-1 rounded-xl border border-slate-200 bg-white p-1 shadow-xs self-start lg:self-auto"
+          >
+            {SKILL_TABS.map((tab) => {
+              const isSelected = selectedDomain === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  onClick={() => setSelectedDomain(tab.id)}
+                  className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
+                    isSelected
+                      ? 'bg-gradient-to-r from-blue-600 to-teal-600 text-white shadow-xs'
+                      : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Skills Cluster Grid */}
+        <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {visibleClusters.map((cluster) => (
+            <div
+              key={cluster.id}
+              className="relative overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs transition-shadow hover:shadow-md"
+            >
+              <div
+                aria-hidden="true"
+                className={`absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r ${CLUSTER_TOP_BORDER[cluster.accentColor]}`}
+              />
+              <div className="flex items-center justify-between gap-2 text-xs">
+                <span className={`font-semibold ${CLUSTER_LABEL_TEXT[cluster.accentColor]}`}>
+                  {cluster.domainLabel}
+                </span>
+                <span className="text-slate-400 tabular-nums">
+                  {cluster.items.length} capabilities
+                </span>
+              </div>
+
+              <h3 className="mt-3 text-lg font-bold tracking-tight text-slate-900">
+                {cluster.title}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                {cluster.description}
+              </p>
+
+              <ul className="mt-4 space-y-2 border-t border-slate-100 pt-4">
+                {cluster.items.map((item) => (
+                  <li key={item} className="text-sm font-medium text-slate-700">
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        {/* Education, Training, Languages & References Row */}
+        <div className="mt-8 grid grid-cols-1 gap-5 lg:grid-cols-12">
+          {/* Education & Training Panel */}
+          <div className="relative overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs lg:col-span-7 sm:p-7">
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-blue-600 to-emerald-500"
+            />
+            <div className="flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+                <GraduationCap className="h-5 w-5" />
+              </div>
+              <div>
+                <h3 className="text-lg font-bold text-slate-900">Education & Training</h3>
+                <p className="text-xs text-slate-500">
+                  Academic Engineering Foundation & Capacity Building
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-6 space-y-6">
+              <div className="border-b border-slate-100 pb-5">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+                  <span className="font-mono font-semibold text-blue-700 tabular-nums">
+                    {EDUCATION.period}
+                  </span>
+                  <span>{EDUCATION.instruction}</span>
+                </div>
+                <h4 className="mt-1.5 text-base font-bold text-slate-900">{EDUCATION.degree}</h4>
+                <p className="mt-1 text-sm text-slate-600">{EDUCATION.institution}</p>
+              </div>
+
+              <div className="border-b border-slate-100 pb-5">
+                <div className="flex items-center gap-2 text-xs font-semibold text-emerald-700">
+                  <Award className="h-3.5 w-3.5" />
+                  <span>{TRAINING.provider}</span>
+                </div>
+                <h4 className="mt-1.5 text-base font-bold text-slate-900">{TRAINING.title}</h4>
+                <p className="mt-1 text-sm leading-relaxed text-slate-600">{TRAINING.detail}</p>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <div className="flex items-center gap-2 text-sm font-semibold text-slate-900">
+                  <Languages className="h-4 w-4 text-slate-500" />
+                  <span>Languages</span>
+                </div>
+                <div className="flex flex-wrap items-center gap-3 text-sm text-slate-600">
+                  {LANGUAGES.map((lang, idx) => (
+                    <div key={lang.language} className="flex items-center gap-3">
+                      <span>
+                        <span className="font-semibold text-slate-900">{lang.language}</span> —{' '}
+                        {lang.proficiency}
+                      </span>
+                      {idx < LANGUAGES.length - 1 && (
+                        <span aria-hidden="true" className="text-slate-300">
+                          ·
+                        </span>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* References Panel */}
+          <div className="relative flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs lg:col-span-5 sm:p-7">
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-amber-500 to-blue-600"
+            />
+            <div>
+              <div className="flex items-center gap-3">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-amber-700">
+                  <Users className="h-5 w-5" />
+                </div>
+                <div>
+                  <h3 className="text-lg font-bold text-slate-900">Professional References</h3>
+                  <p className="text-xs text-slate-500">Industry & Academic Endorsements</p>
+                </div>
+              </div>
+
+              <div className="mt-6 space-y-5">
+                {REFERENCES.map((refPerson, idx) => (
+                  <div
+                    key={refPerson.email}
+                    className={idx < REFERENCES.length - 1 ? 'border-b border-slate-100 pb-5' : ''}
+                  >
+                    <h4 className="text-base font-bold text-slate-900">{refPerson.name}</h4>
+                    <p className="mt-0.5 text-sm text-slate-600">
+                      {refPerson.role} · {refPerson.organization}
+                    </p>
+                    <div className="mt-2.5 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-slate-600">
+                      <a
+                        href={`tel:${refPerson.phone.replace(/[^+\d]/g, '')}`}
+                        className="inline-flex items-center gap-1.5 font-mono hover:text-blue-600 transition-colors tabular-nums"
+                      >
+                        <Phone className="h-3.5 w-3.5 text-slate-400" />
+                        <span>{refPerson.phone}</span>
+                      </a>
+                      <a
+                        href={`mailto:${refPerson.email}`}
+                        className="inline-flex items-center gap-1.5 hover:text-blue-600 transition-colors"
+                      >
+                        <Mail className="h-3.5 w-3.5 text-slate-400" />
+                        <span>{refPerson.email}</span>
+                      </a>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <p className="mt-6 border-t border-slate-100 pt-4 text-xs leading-relaxed text-slate-500">
+              Combining a Computer Science & Engineering degree from BUBT with hands-on project
+              monitoring and branch administration in Dhaka.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
