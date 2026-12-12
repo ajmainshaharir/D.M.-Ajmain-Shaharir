@@ -28,3 +28,57 @@
     radial-gradient(50% 40% at 92% 18%, rgba(5, 150, 105, 0.05) 0%, rgba(5, 150, 105, 0) 70%),
     radial-gradient(55% 45% at 50% 62%, rgba(37, 99, 235, 0.035) 0%, rgba(37, 99, 235, 0) 72%);
 }
+
+@keyframes floatAura {
+  0%, 100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  50% {
+    transform: translate(20px, -16px) scale(1.05);
+  }
+}
+
+.animate-aura-slow {
+  animation: floatAura 14s ease-in-out infinite;
+}
+
+.animate-aura-slower {
+  animation: floatAura 19s ease-in-out infinite reverse;
+}
+
+.glossy-sweep {
+  position: relative;
+  overflow: hidden;
+}
+
+.glossy-sweep::after {
+  content: "";
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.24) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  width: 55%;
+  height: 180%;
+  transition: transform 0.68s cubic-bezier(0.16, 1, 0.3, 1);
+  position: absolute;
+  top: -40%;
+  left: -120%;
+  transform: rotate(24deg);
+}
+
+.glossy-sweep:hover::after {
+  transform: translate(380%) rotate(24deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-aura-slow,
+  .animate-aura-slower,
+  .glossy-sweep::after {
+    transition: none;
+    animation: none;
+  }
+}

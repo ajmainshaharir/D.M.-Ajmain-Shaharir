@@ -85,7 +85,7 @@ export const PROFILE: ProfileData = {
   email: 'ajmainshahrir@gmail.com',
   linkedinHandle: 'ajmain-shaharir',
   linkedinUrl: 'https://www.linkedin.com/in/ajmain-shaharir',
-  photoUrl: '/assets/aistudio/Formal_Pic_for_me_46fa3154.png',
+  photoUrl: '/assets/aistudio/Formal_Pic_clean.png',
   cvPdfUrl: '/assets/aistudio/D.M._Ajmain_Shaharir_d0a798cb.pdf',
   heroHeadlinePrefix: 'Driving Precision in Operations &',
   heroHeadlineAccent: 'Project Monitoring.',
