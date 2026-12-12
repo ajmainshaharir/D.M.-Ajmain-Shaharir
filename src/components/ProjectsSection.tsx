@@ -13,10 +13,10 @@ const CATEGORY_TABS: { id: ProjectCategory; label: string }[] = [
 ];
 
 const CARD_TOP_ACCENT = {
-  blue: 'from-blue-600 to-cyan-400',
-  emerald: 'from-emerald-600 to-teal-400',
-  amber: 'from-amber-500 to-orange-400',
-  cyan: 'from-sky-500 to-blue-500',
+  blue: 'from-blue-700 via-blue-500 to-sky-400',
+  emerald: 'from-teal-600 via-emerald-500 to-teal-400',
+  amber: 'from-amber-600 via-orange-500 to-amber-400',
+  cyan: 'from-sky-500 via-blue-500 to-cyan-400',
 } as const;
 
 const LABEL_COLOR = {
@@ -55,13 +55,13 @@ export function ProjectsSection() {
               </p>
             </RevealBlock>
             <h2
-              className="mt-2 max-w-2xl text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl"
+              className="mt-2 max-w-2xl text-3xl font-extrabold tracking-[-0.03em] leading-[1.1] text-[#0B1220] sm:text-4xl lg:text-[42px]"
               style={{ textWrap: 'balance' }}
             >
               <WordReveal
                 text="Structured Execution Across Government &"
                 accentText="Corporate Operations."
-                accentClassName="bg-gradient-to-r from-blue-600 to-emerald-600 bg-clip-text text-transparent"
+                accentClassName="bg-gradient-to-r from-blue-700 via-teal-600 to-amber-600 bg-clip-text text-transparent"
               />
             </h2>
           </div>
@@ -69,7 +69,7 @@ export function ProjectsSection() {
           <div
             role="tablist"
             aria-label="Filter projects by domain"
-            className="inline-flex flex-wrap items-center gap-1 rounded-xl border border-slate-200 bg-white p-1 shadow-xs self-start lg:self-auto"
+            className="inline-flex flex-wrap items-center gap-1 rounded-2xl border border-slate-200/90 bg-white p-1.5 shadow-xs self-start lg:self-auto"
           >
             {CATEGORY_TABS.map((tab) => {
               const isSelected = selectedCategory === tab.id;
@@ -80,15 +80,15 @@ export function ProjectsSection() {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setSelectedCategory(tab.id)}
-                  className={`relative rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
-                    isSelected ? 'text-white' : 'text-slate-600 hover:text-slate-900'
+                  className={`relative rounded-xl px-4 py-2 text-xs font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
+                    isSelected ? 'text-white' : 'text-slate-700 hover:text-[#0B1220]'
                   }`}
                 >
                   {isSelected && (
                     <motion.span
                       layoutId="projects-tab-indicator"
-                      transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-                      className="absolute inset-0 rounded-lg bg-gradient-to-r from-blue-600 to-teal-600 shadow-xs"
+                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                      className="absolute inset-0 rounded-xl bg-gradient-to-r from-blue-700 to-teal-600 shadow-xs"
                     />
                   )}
                   <span className="relative z-10">{tab.label}</span>
@@ -106,68 +106,69 @@ export function ProjectsSection() {
           >
             <AnimatePresence mode="popLayout">
               {visibleProjects.map((project, idx) => (
-                <motion.article
+                <motion.div
                   key={project.id}
                   layout
-                  initial={{ opacity: 0, y: 18, scale: 0.98 }}
+                  initial={{ opacity: 0, y: 20, scale: 0.98 }}
                   whileInView={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.96 }}
                   viewport={{ once: true, amount: 'some' }}
-                  transition={{ duration: 0.4, delay: idx * 0.05, ease: EASE_CURVE }}
-                  whileHover={{ y: -4 }}
-                  className="glossy-sweep group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs transition-shadow hover:shadow-md"
+                  transition={{ duration: 0.42, delay: idx * 0.06, ease: EASE_CURVE }}
+                  className="h-full"
                 >
-                  <div
-                    aria-hidden="true"
-                    className={`absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r ${CARD_TOP_ACCENT[project.accentColor]}`}
-                  />
-                  <div>
-                    <div className="flex items-center justify-between gap-3">
-                      <span className={`text-xs font-semibold ${LABEL_COLOR[project.accentColor]}`}>
-                        {project.categoryLabel}
-                      </span>
-                      <span className="font-mono text-xs font-medium text-slate-400 tabular-nums">
-                        {project.index}
-                      </span>
+                  <article className="crisp-card card-accent-glow glossy-sweep group relative flex h-full flex-col justify-between overflow-hidden rounded-[24px] p-6">
+                    <div
+                      aria-hidden="true"
+                      className={`pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r ${CARD_TOP_ACCENT[project.accentColor]}`}
+                    />
+                    <div>
+                      <div className="flex items-center justify-between gap-3">
+                        <span className={`text-xs font-semibold ${LABEL_COLOR[project.accentColor]}`}>
+                          {project.categoryLabel}
+                        </span>
+                        <span className="font-mono text-xs font-medium text-slate-400 tabular-nums">
+                          {project.index}
+                        </span>
+                      </div>
+
+                      <h3 className="mt-3 text-lg font-bold tracking-tight text-slate-900">
+                        {project.title}
+                      </h3>
+
+                      <p className="mt-1 text-xs font-medium text-slate-500">
+                        {project.organization} · {project.status}
+                      </p>
+
+                      <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                        {project.summary}
+                      </p>
                     </div>
 
-                    <h3 className="mt-3 text-lg font-bold tracking-tight text-slate-900">
-                      {project.title}
-                    </h3>
-
-                    <p className="mt-1 text-xs font-medium text-slate-500">
-                      {project.organization} · {project.status}
-                    </p>
-
-                    <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                      {project.summary}
-                    </p>
-                  </div>
-
-                  <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4">
-                    <span className="text-xs text-slate-500 truncate max-w-[180px]">
-                      {project.tools.slice(0, 2).join(' · ')}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => setActiveProject(project)}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 hover:text-blue-700 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded"
-                    >
-                      <span>Inspect Scope</span>
-                      <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </button>
-                  </div>
-                </motion.article>
+                    <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4">
+                      <span className="text-xs text-slate-500 truncate max-w-[180px]">
+                        {project.tools.slice(0, 2).join(' · ')}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setActiveProject(project)}
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 hover:text-blue-800 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded"
+                      >
+                        <span>Inspect Scope</span>
+                        <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      </button>
+                    </div>
+                  </article>
+                </motion.div>
               ))}
             </AnimatePresence>
           </motion.div>
 
           {/* Right Architecture Companion Panel */}
-          <RevealBlock delay={0.12} className="lg:col-span-4">
-            <aside className="glossy-sweep relative flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs">
+          <RevealBlock delay={0.12} className="lg:col-span-4 h-full">
+            <aside className="crisp-card card-accent-glow glossy-sweep relative flex h-full flex-col justify-between overflow-hidden rounded-[24px] p-6 sm:p-8">
               <div
                 aria-hidden="true"
-                className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-blue-600 via-emerald-500 to-amber-500"
+                className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-blue-700 via-emerald-500 to-amber-500"
               />
               <div>
                 <div className="flex items-center gap-3">
@@ -180,95 +181,136 @@ export function ProjectsSection() {
                   </div>
                 </div>
 
-                {/* Animated Custom SVG Workflow Visualization */}
-                <div className="mt-6 rounded-xl border border-slate-100 bg-slate-50/70 p-4">
+                {/* Animated Custom SVG Workflow Visualization matching reference */}
+                <div className="mt-6 rounded-2xl border border-slate-200/80 bg-slate-50/40 p-3">
                   <svg
-                    viewBox="0 0 280 110"
-                    className="h-28 w-full"
+                    viewBox="0 0 360 150"
+                    fill="none"
+                    className="h-36 w-full select-none"
                     role="img"
-                    aria-label="Project monitoring and branch liaison workflow diagram"
+                    aria-label="Operational workflow coordination diagram"
                   >
                     <defs>
-                      <linearGradient id="flowLineA" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" stopColor="#2563EB" />
-                        <stop offset="50%" stopColor="#059669" />
-                        <stop offset="100%" stopColor="#D97706" />
+                      <linearGradient
+                        id="workflowGradA"
+                        x1="0"
+                        y1="0"
+                        x2="360"
+                        y2="150"
+                        gradientUnits="userSpaceOnUse"
+                      >
+                        <stop offset="0%" stopColor="#1D4ED8" stopOpacity="0.35" />
+                        <stop offset="50%" stopColor="#0D9488" stopOpacity="0.92" />
+                        <stop offset="100%" stopColor="#D97706" stopOpacity="0.7" />
                       </linearGradient>
-                      <linearGradient id="flowLineB" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" stopColor="#059669" />
-                        <stop offset="100%" stopColor="#2563EB" />
+                      <linearGradient
+                        id="workflowGradB"
+                        x1="0"
+                        y1="120"
+                        x2="360"
+                        y2="30"
+                        gradientUnits="userSpaceOnUse"
+                      >
+                        <stop offset="0%" stopColor="#0D9488" stopOpacity="0.3" />
+                        <stop offset="55%" stopColor="#1D4ED8" stopOpacity="0.88" />
+                        <stop offset="100%" stopColor="#10B981" stopOpacity="0.5" />
                       </linearGradient>
                     </defs>
+
+                    {/* Subtle dashed guide lines */}
+                    <line
+                      x1="20"
+                      y1="45"
+                      x2="340"
+                      y2="45"
+                      stroke="#CBD5E1"
+                      strokeOpacity="0.55"
+                      strokeDasharray="3 5"
+                    />
+                    <line
+                      x1="20"
+                      y1="105"
+                      x2="340"
+                      y2="105"
+                      stroke="#CBD5E1"
+                      strokeOpacity="0.55"
+                      strokeDasharray="3 5"
+                    />
+
+                    {/* Primary & Secondary Bezier workflow curves */}
                     <motion.path
-                      d="M 24 32 C 84 32, 92 78, 140 78 C 188 78, 196 32, 256 32"
-                      fill="none"
-                      stroke="url(#flowLineA)"
-                      strokeWidth="2.2"
+                      d="M 28 106 C 100 106, 128 38, 180 42 C 232 46, 260 106, 332 46"
+                      stroke="url(#workflowGradA)"
+                      strokeWidth="2.5"
                       strokeLinecap="round"
-                      initial={{ pathLength: 0, opacity: 0.3 }}
+                      initial={{ pathLength: 0, opacity: 0 }}
                       whileInView={{ pathLength: 1, opacity: 1 }}
                       viewport={{ once: true, amount: 'some' }}
-                      transition={{ duration: 1.1, ease: EASE_CURVE }}
+                      transition={{ duration: 1.15, ease: EASE_CURVE }}
                     />
                     <motion.path
-                      d="M 24 78 C 84 78, 92 32, 140 32 C 188 32, 196 78, 256 78"
-                      fill="none"
-                      stroke="url(#flowLineB)"
-                      strokeWidth="2.2"
+                      d="M 28 48 C 96 48, 134 114, 186 106 C 238 98, 268 48, 332 104"
+                      stroke="url(#workflowGradB)"
+                      strokeWidth="2"
                       strokeLinecap="round"
-                      strokeOpacity="0.65"
-                      initial={{ pathLength: 0, opacity: 0.2 }}
-                      whileInView={{ pathLength: 1, opacity: 0.65 }}
+                      initial={{ pathLength: 0, opacity: 0 }}
+                      whileInView={{ pathLength: 1, opacity: 1 }}
                       viewport={{ once: true, amount: 'some' }}
-                      transition={{ duration: 1.2, delay: 0.15, ease: EASE_CURVE }}
+                      transition={{ duration: 1.25, delay: 0.15, ease: EASE_CURVE }}
                     />
-                    {/* Animated flowing signal pulse */}
-                    <motion.path
-                      d="M 24 32 C 84 32, 92 78, 140 78 C 188 78, 196 32, 256 32"
-                      fill="none"
-                      stroke="#38BDF8"
-                      strokeWidth="2.5"
-                      strokeDasharray="16 220"
-                      strokeLinecap="round"
-                      animate={{ strokeDashoffset: [0, -236] }}
-                      transition={{ duration: 3.2, repeat: Infinity, ease: 'linear' }}
-                    />
-                    <motion.circle
-                      cx="24"
-                      cy="32"
-                      r="5"
-                      fill="#2563EB"
-                      animate={{ scale: [1, 1.22, 1] }}
-                      transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
-                    />
-                    <circle cx="24" cy="78" r="5" fill="#059669" />
-                    <motion.circle
-                      cx="140"
-                      cy="32"
-                      r="5.5"
-                      fill="#059669"
-                      animate={{ scale: [1, 1.25, 1] }}
-                      transition={{ duration: 2.4, delay: 0.8, repeat: Infinity, ease: 'easeInOut' }}
-                    />
-                    <circle cx="140" cy="78" r="5.5" fill="#D97706" />
-                    <motion.circle
-                      cx="256"
-                      cy="32"
-                      r="5"
-                      fill="#D97706"
-                      animate={{ scale: [1, 1.22, 1] }}
-                      transition={{ duration: 2.4, delay: 1.6, repeat: Infinity, ease: 'easeInOut' }}
-                    />
-                    <circle cx="256" cy="78" r="5" fill="#2563EB" />
-                    <text x="16" y="16" fontSize="9" fill="#475569" fontWeight="600">
-                      Planning
-                    </text>
-                    <text x="115" y="16" fontSize="9" fill="#475569" fontWeight="600">
-                      Monitoring
-                    </text>
-                    <text x="218" y="16" fontSize="9" fill="#475569" fontWeight="600">
-                      Compliance
-                    </text>
+
+                    {/* Traveling motion dots gliding smoothly along both Bezier paths */}
+                    <circle r="3.6" fill="#0D9488">
+                      <animateMotion
+                        dur="3.4s"
+                        repeatCount="indefinite"
+                        path="M 28 106 C 100 106, 128 38, 180 42 C 232 46, 260 106, 332 46"
+                      />
+                    </circle>
+                    <circle r="3.2" fill="#D97706">
+                      <animateMotion
+                        dur="4.2s"
+                        begin="1.1s"
+                        repeatCount="indefinite"
+                        path="M 28 48 C 96 48, 134 114, 186 106 C 238 98, 268 48, 332 104"
+                      />
+                    </circle>
+
+                    {/* 6 Concentric pulsing workflow nodes */}
+                    {[
+                      { cx: 28, cy: 106, color: '#1D4ED8', delay: 0 },
+                      { cx: 28, cy: 48, color: '#0D9488', delay: 0.35 },
+                      { cx: 180, cy: 42, color: '#1D4ED8', delay: 0.7 },
+                      { cx: 186, cy: 106, color: '#D97706', delay: 1.05 },
+                      { cx: 332, cy: 46, color: '#059669', delay: 1.4 },
+                      { cx: 332, cy: 104, color: '#0D9488', delay: 1.75 },
+                    ].map((node) => (
+                      <g key={`${node.cx}-${node.cy}`}>
+                        <motion.circle
+                          cx={node.cx}
+                          cy={node.cy}
+                          r="10"
+                          fill={node.color}
+                          opacity="0.12"
+                          style={{ transformOrigin: '50% 50%', transformBox: 'fill-box' }}
+                          animate={{ scale: [0.9, 1.24, 0.9] }}
+                          transition={{
+                            duration: 2.6,
+                            delay: node.delay,
+                            repeat: Infinity,
+                            ease: 'easeInOut',
+                          }}
+                        />
+                        <circle
+                          cx={node.cx}
+                          cy={node.cy}
+                          r="4.3"
+                          fill="#FFFFFF"
+                          stroke={node.color}
+                          strokeWidth="2.3"
+                        />
+                      </g>
+                    ))}
                   </svg>
                 </div>
 
@@ -310,7 +352,7 @@ export function ProjectsSection() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4 sm:p-6 backdrop-blur-md"
             role="dialog"
             aria-modal="true"
             aria-labelledby="project-modal-title"
@@ -328,9 +370,9 @@ export function ProjectsSection() {
                 type="button"
                 onClick={() => setActiveProject(null)}
                 aria-label="Close project details"
-                className="absolute top-5 right-5 rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-900 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                className="absolute top-5 right-5 inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 hover:text-slate-950 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
               >
-                <X className="h-5 w-5" />
+                <X className="h-4 w-4" />
               </button>
 
               <p className="text-xs font-semibold text-blue-700">

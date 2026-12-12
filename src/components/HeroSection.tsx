@@ -9,16 +9,16 @@ interface HeroSectionProps {
 }
 
 const TOP_BAR_ACCENTS = {
-  blue: 'from-blue-600 to-blue-400',
-  emerald: 'from-emerald-600 to-teal-400',
-  amber: 'from-amber-500 to-orange-400',
-  cyan: 'from-sky-500 to-cyan-400',
+  blue: 'from-blue-700 via-blue-500 to-sky-400',
+  emerald: 'from-teal-600 via-emerald-500 to-teal-400',
+  amber: 'from-amber-600 via-orange-500 to-amber-400',
+  cyan: 'from-blue-700 via-teal-500 to-cyan-400',
 } as const;
 
 const VALUE_ACCENTS = {
-  blue: 'text-blue-600',
-  emerald: 'text-emerald-600',
-  amber: 'text-amber-600',
+  blue: 'text-blue-700',
+  emerald: 'text-teal-700',
+  amber: 'text-amber-700',
   cyan: 'text-slate-900',
 } as const;
 
@@ -31,42 +31,42 @@ export function HeroSection({ onOpenCv }: HeroSectionProps) {
   };
 
   return (
-    <section id="overview" className="pt-8 pb-6 sm:pt-10 sm:pb-8">
+    <section id="overview" className="relative pt-6 pb-8 sm:pt-10 sm:pb-12">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Main Dark Obsidian Split Hero Card */}
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, ease: EASE_CURVE }}
-          className="glossy-sweep relative overflow-hidden rounded-3xl bg-[#07111E] text-white shadow-xl"
+          className="glossy-sweep relative overflow-hidden rounded-[26px] sm:rounded-[34px] border border-slate-200/80 bg-[#060912] text-white shadow-[0_32px_72px_-24px_rgba(11,18,32,0.34)]"
         >
-          <div className="grid grid-cols-1 lg:grid-cols-12 lg:items-stretch">
+          <div className="grid grid-cols-1 lg:grid-cols-12 lg:items-stretch lg:min-h-[540px]">
             {/* Left Typographic Column */}
             <div className="relative z-10 flex flex-col justify-center px-6 py-10 sm:px-10 sm:py-12 lg:col-span-7 lg:px-12 lg:py-14">
               <motion.div
-                initial={{ opacity: 0, y: 10 }}
+                initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: 0.05, ease: EASE_CURVE }}
-                className="mb-5 flex flex-wrap items-center gap-2 text-xs font-semibold tracking-wide text-slate-300"
+                transition={{ duration: 0.42, delay: 0.05, ease: EASE_CURVE }}
+                className="font-mono mb-4 flex flex-wrap items-center gap-2.5 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em] text-amber-300"
               >
-                <span className="text-amber-400">{PROFILE.shortRole}</span>
+                <span className="text-amber-300">{PROFILE.shortRole}</span>
                 <span aria-hidden="true" className="text-slate-500">·</span>
-                <span className="text-emerald-400">{PROFILE.organization}</span>
+                <span className="text-emerald-300">{PROFILE.organization}</span>
                 <span aria-hidden="true" className="text-slate-500">·</span>
                 <span className="text-slate-300">{PROFILE.location}</span>
               </motion.div>
 
               <h1
-                className="text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.15rem] lg:leading-[1.08]"
+                className="text-4xl font-extrabold tracking-[-0.035em] leading-[1.06] text-white sm:text-5xl lg:text-[54px]"
                 style={{ textWrap: 'balance' }}
               >
                 <WordReveal
                   text={PROFILE.heroHeadlinePrefix}
                   accentText={PROFILE.heroHeadlineAccent}
-                  accentClassName="bg-gradient-to-r from-emerald-300 via-teal-300 to-amber-300 bg-clip-text text-transparent"
+                  accentClassName="bg-gradient-to-r from-teal-300 via-emerald-300 to-amber-300 bg-clip-text text-transparent"
                   immediate
                   baseDelay={0.08}
-                  stagger={0.05}
+                  stagger={0.055}
                 />
               </h1>
 
@@ -74,15 +74,15 @@ export function HeroSection({ onOpenCv }: HeroSectionProps) {
                 aria-hidden="true"
                 initial={{ scaleX: 0, opacity: 0 }}
                 animate={{ scaleX: 1, opacity: 1 }}
-                transition={{ duration: 0.55, delay: 0.35, ease: EASE_CURVE }}
-                className="my-6 h-0.5 w-28 origin-left rounded-full bg-gradient-to-r from-blue-500 via-emerald-400 to-amber-400"
+                transition={{ duration: 0.55, delay: 0.34, ease: EASE_CURVE }}
+                className="mt-5 h-[3px] w-28 origin-left rounded-full bg-gradient-to-r from-blue-400 via-teal-400 to-amber-400"
               />
 
               <motion.p
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45, delay: 0.3, ease: EASE_CURVE }}
-                className="max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base"
+                className="mt-5 max-w-[46ch] text-sm sm:text-[15px] leading-relaxed text-slate-200"
               >
                 {PROFILE.summary}
               </motion.p>
@@ -91,31 +91,25 @@ export function HeroSection({ onOpenCv }: HeroSectionProps) {
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45, delay: 0.38, ease: EASE_CURVE }}
-                className="mt-8 flex flex-wrap items-center gap-3.5"
+                className="mt-6 sm:mt-8 flex flex-wrap items-center gap-3.5"
               >
-                <motion.button
+                <button
                   type="button"
                   onClick={handleScrollToContact}
-                  whileHover={{ y: -2 }}
-                  whileTap={{ scale: 0.98 }}
-                  transition={{ duration: 0.16 }}
-                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-emerald-600 px-5 py-3 text-sm font-semibold text-white shadow-md hover:brightness-110 transition-all whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+                  className="glossy-sweep inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 via-teal-600 to-emerald-600 px-6 py-3 text-sm font-semibold text-white shadow-[0_14px_30px_-8px_rgba(13,148,136,0.6)] hover:brightness-110 active:scale-[0.98] transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
                 >
                   <span>Start a Conversation</span>
                   <ArrowUpRight className="h-4 w-4" />
-                </motion.button>
+                </button>
 
-                <motion.button
+                <button
                   type="button"
                   onClick={onOpenCv}
-                  whileHover={{ y: -2 }}
-                  whileTap={{ scale: 0.98 }}
-                  transition={{ duration: 0.16 }}
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-5 py-3 text-sm font-semibold text-white backdrop-blur-sm hover:bg-white/15 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/12 px-5 py-3 text-sm font-semibold text-white hover:bg-white/22 active:scale-[0.98] transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
                 >
                   <FileText className="h-4 w-4 text-slate-300" />
                   <span>View Full CV</span>
-                </motion.button>
+                </button>
               </motion.div>
             </div>
 
@@ -131,12 +125,12 @@ export function HeroSection({ onOpenCv }: HeroSectionProps) {
                     initial={{ scale: 1.05, opacity: 0.88 }}
                     animate={{ scale: 1, opacity: 1 }}
                     transition={{ duration: 0.75, ease: EASE_CURVE }}
-                    className="h-full w-full object-cover object-top"
+                    className="h-full w-full object-cover object-[76%_12%] sm:object-top"
                   />
                   {/* Subtle edge blend on desktop so portrait merges into dark left canvas */}
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#07111E] via-transparent to-transparent lg:bg-gradient-to-r lg:from-[#07111E] lg:via-[#07111E]/25 lg:to-transparent"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060912] via-transparent to-transparent lg:bg-gradient-to-r lg:from-[#060912] lg:via-[#060912]/25 lg:to-transparent"
                   />
                 </>
               ) : (
@@ -155,23 +149,27 @@ export function HeroSection({ onOpenCv }: HeroSectionProps) {
           {SUMMARY_HIGHLIGHTS.map((item, idx) => (
             <motion.div
               key={item.label}
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.16 + idx * 0.07, ease: EASE_CURVE }}
-              whileHover={{ y: -4 }}
-              className="glossy-sweep relative overflow-hidden rounded-2xl border border-slate-200/90 bg-white px-5 py-5 shadow-xs transition-shadow hover:shadow-md"
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 'some' }}
+              transition={{ duration: 0.45, delay: 0.08 + idx * 0.07, ease: EASE_CURVE }}
+              className="h-full"
             >
-              <div
-                aria-hidden="true"
-                className={`absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r ${TOP_BAR_ACCENTS[item.accentColor]}`}
-              />
-              <p className="text-[11px] font-semibold tracking-wider text-slate-500">
-                {item.label}
-              </p>
-              <p className={`mt-1.5 text-xl font-bold tracking-tight tabular-nums ${VALUE_ACCENTS[item.accentColor]}`}>
-                {item.value}
-              </p>
-              <p className="mt-1 text-xs leading-relaxed text-slate-600">{item.detail}</p>
+              <div className="crisp-card card-accent-glow glossy-sweep relative h-full overflow-hidden rounded-[24px] p-5">
+                <div
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r ${TOP_BAR_ACCENTS[item.accentColor]}`}
+                />
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500">
+                  {item.label}
+                </p>
+                <p
+                  className={`mt-2 font-display text-2xl font-extrabold tracking-tight tabular-nums ${VALUE_ACCENTS[item.accentColor]}`}
+                >
+                  {item.value}
+                </p>
+                <p className="mt-1.5 text-xs font-medium text-slate-700">{item.detail}</p>
+              </div>
             </motion.div>
           ))}
         </div>

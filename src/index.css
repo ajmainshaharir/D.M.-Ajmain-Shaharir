@@ -22,11 +22,100 @@
 }
 
 .page-ambient-bg {
-  background-color: #F8FAFC;
+  background-color: #FAFBFD;
   background-image:
     radial-gradient(60% 45% at 12% 0%, rgba(37, 99, 235, 0.06) 0%, rgba(37, 99, 235, 0) 70%),
     radial-gradient(50% 40% at 92% 18%, rgba(5, 150, 105, 0.05) 0%, rgba(5, 150, 105, 0) 70%),
     radial-gradient(55% 45% at 50% 62%, rgba(37, 99, 235, 0.035) 0%, rgba(37, 99, 235, 0) 72%);
+}
+
+.crisp-card {
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.99) 0%,
+    rgba(250, 252, 255, 0.97) 65%,
+    rgba(244, 248, 255, 0.96) 100%
+  );
+  border: 1px solid rgba(203, 213, 225, 0.72);
+  transition:
+    transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow:
+    rgb(255, 255, 255) 0px 1px inset,
+    rgba(11, 18, 32, 0.14) 0px 12px 28px -18px,
+    rgba(29, 78, 216, 0.05) 0px 2px 6px -1px;
+}
+
+.crisp-card:hover {
+  border-color: rgba(37, 99, 235, 0.38);
+  transform: translateY(-4px);
+  box-shadow:
+    rgb(255, 255, 255) 0px 1px inset,
+    rgba(11, 18, 32, 0.16) 0px 24px 44px -18px,
+    rgba(13, 148, 136, 0.14) 0px 8px 20px -8px;
+}
+
+.glossy-sweep {
+  position: relative;
+  overflow: hidden;
+}
+
+.glossy-sweep::after {
+  content: "";
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.32) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  width: 55%;
+  height: 180%;
+  transition: transform 0.68s cubic-bezier(0.16, 1, 0.3, 1);
+  position: absolute;
+  top: -40%;
+  left: -120%;
+  transform: rotate(24deg);
+}
+
+.glossy-sweep:hover::after {
+  transform: translate(380%) rotate(24deg);
+}
+
+.card-accent-glow {
+  position: relative;
+}
+
+.card-accent-glow::before {
+  content: "";
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    320px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(29, 78, 216, 0.55),
+    rgba(13, 148, 136, 0.35) 45%,
+    transparent 75%
+  );
+  z-index: 2;
+  padding: 1.5px;
+  transition: opacity 0.22s ease;
+  position: absolute;
+  inset: 0;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+.card-accent-glow:hover::before {
+  opacity: 1;
 }
 
 @keyframes floatAura {
@@ -46,38 +135,11 @@
   animation: floatAura 19s ease-in-out infinite reverse;
 }
 
-.glossy-sweep {
-  position: relative;
-  overflow: hidden;
-}
-
-.glossy-sweep::after {
-  content: "";
-  pointer-events: none;
-  z-index: 1;
-  background: linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0) 0%,
-    rgba(255, 255, 255, 0.24) 50%,
-    rgba(255, 255, 255, 0) 100%
-  );
-  width: 55%;
-  height: 180%;
-  transition: transform 0.68s cubic-bezier(0.16, 1, 0.3, 1);
-  position: absolute;
-  top: -40%;
-  left: -120%;
-  transform: rotate(24deg);
-}
-
-.glossy-sweep:hover::after {
-  transform: translate(380%) rotate(24deg);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .animate-aura-slow,
   .animate-aura-slower,
-  .glossy-sweep::after {
+  .glossy-sweep::after,
+  .crisp-card {
     transition: none;
     animation: none;
   }

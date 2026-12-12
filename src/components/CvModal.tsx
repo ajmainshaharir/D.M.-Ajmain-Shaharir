@@ -41,7 +41,7 @@ export function CvModal({ open, onClose }: CvModalProps) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/65 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4 sm:p-6 backdrop-blur-md"
           role="dialog"
           aria-modal="true"
           aria-labelledby="cv-modal-title"
@@ -70,7 +70,7 @@ export function CvModal({ open, onClose }: CvModalProps) {
                 <a
                   href={PROFILE.cvPdfUrl}
                   download="D.M._Ajmain_Shaharir_CV.pdf"
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-700 transition-colors whitespace-nowrap"
+                  className="glossy-sweep inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-sky-500 px-4 py-2 text-xs font-semibold text-white hover:brightness-105 transition-all whitespace-nowrap"
                 >
                   <Download className="h-3.5 w-3.5" />
                   <span>Download PDF</span>
@@ -90,9 +90,9 @@ export function CvModal({ open, onClose }: CvModalProps) {
                   type="button"
                   onClick={onClose}
                   aria-label="Close CV preview"
-                  className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-900 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 hover:text-slate-950 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
                 >
-                  <X className="h-5 w-5" />
+                  <X className="h-4 w-4" />
                 </button>
               </div>
             </div>
